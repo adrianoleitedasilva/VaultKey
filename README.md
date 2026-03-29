@@ -1,5 +1,7 @@
 # VaultKey
 
+![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Google Chrome](https://img.shields.io/badge/Google%20Chrome-4285F4?style=for-the-badge&logo=GoogleChrome&logoColor=white)
+
 Gerenciador de senhas com extensão para Chrome e backend em Node.js.
 
 ## Estrutura do projeto
@@ -80,29 +82,31 @@ O servidor sobe em `http://localhost:3000`.
 
 ### Auth
 
-| Método | Rota                  | Descrição           |
-|--------|-----------------------|---------------------|
-| POST   | /api/auth/register    | Criar conta         |
-| POST   | /api/auth/login       | Login / obter token |
+| Método | Rota               | Descrição           |
+| ------ | ------------------ | ------------------- |
+| POST   | /api/auth/register | Criar conta         |
+| POST   | /api/auth/login    | Login / obter token |
 
 **Body (register e login):**
+
 ```json
 { "username": "alice", "masterPassword": "minha-senha-forte" }
 ```
 
 ### Credentials (requer `Authorization: Bearer <token>`)
 
-| Método | Rota                       | Descrição               |
-|--------|----------------------------|-------------------------|
-| GET    | /api/credentials           | Listar credenciais      |
-| GET    | /api/credentials/:id       | Obter uma credencial    |
-| POST   | /api/credentials           | Criar credencial        |
-| PUT    | /api/credentials/:id       | Atualizar credencial    |
-| DELETE | /api/credentials/:id       | Excluir credencial      |
-| GET    | /api/credentials/export    | Exportar todas (JSON)   |
-| POST   | /api/credentials/import    | Importar array (JSON)   |
+| Método | Rota                    | Descrição             |
+| ------ | ----------------------- | --------------------- |
+| GET    | /api/credentials        | Listar credenciais    |
+| GET    | /api/credentials/:id    | Obter uma credencial  |
+| POST   | /api/credentials        | Criar credencial      |
+| PUT    | /api/credentials/:id    | Atualizar credencial  |
+| DELETE | /api/credentials/:id    | Excluir credencial    |
+| GET    | /api/credentials/export | Exportar todas (JSON) |
+| POST   | /api/credentials/import | Importar array (JSON) |
 
 **Body (POST/PUT):**
+
 ```json
 {
   "title": "GitHub",

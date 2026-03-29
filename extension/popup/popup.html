@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultKey</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- TOAST de erro offline -->
+  <div id="toast-offline" class="toast hidden">Sem conexão com o servidor</div>
+
+  <!-- AUTH SCREEN -->
+  <div id="screen-auth" class="screen">
+    <div class="logo">
+      <span class="logo-icon">🔐</span>
+      <h1>VaultKey</h1>
+    </div>
+
+    <div id="auth-tabs" class="tabs">
+      <button class="tab-btn active" data-tab="login">Entrar</button>
+      <button class="tab-btn" data-tab="register">Cadastrar</button>
+    </div>
+
+    <form id="form-login" class="auth-form">
+      <input type="text" id="login-username" placeholder="Usuário" required />
+      <input type="password" id="login-password" placeholder="Senha mestra" required />
+      <button type="submit" id="btn-login-submit" class="btn-primary">Entrar</button>
+      <p id="login-error" class="error-msg hidden"></p>
+    </form>
+
+    <form id="form-register" class="auth-form hidden">
+      <input type="text" id="reg-username" placeholder="Usuário" required />
+      <input type="password" id="reg-password" placeholder="Senha mestra" required />
+      <input type="password" id="reg-password-confirm" placeholder="Confirmar senha" required />
+      <button type="submit" id="btn-register-submit" class="btn-primary">Cadastrar</button>
+      <p id="register-error" class="error-msg hidden"></p>
+    </form>
+  </div>
+
+  <!-- MAIN SCREEN -->
+  <div id="screen-main" class="screen hidden">
+    <header class="main-header">
+      <span class="header-title">VaultKey</span>
+      <div class="header-actions">
+        <button id="btn-add" class="btn-icon" title="Nova credencial">+</button>
+        <button id="btn-export" class="btn-icon" title="Exportar credenciais">⬇</button>
+        <button id="btn-import-trigger" class="btn-icon" title="Importar credenciais">⬆</button>
+        <input type="file" id="import-file-input" accept=".json" class="hidden" />
+        <button id="btn-logout" class="btn-icon btn-logout" title="Sair">⏻</button>
+      </div>
+    </header>
+
+    <input type="search" id="search-input" placeholder="Buscar credenciais..." />
+
+    <!-- Banner de sugestão de autofill para URL ativa -->
+    <div id="autofill-banner" class="autofill-banner hidden">
+      <span id="autofill-site"></span>
+      <select id="autofill-select"></select>
+      <button id="btn-autofill" class="btn-autofill">Preencher</button>
+    </div>
+
+    <div id="list-loading" class="loading-state hidden">
+      <span class="spinner"></span> Carregando...
+    </div>
+    <ul id="credential-list" class="credential-list">
+      <li class="empty-state">Nenhuma credencial salva.</li>
+    </ul>
+  </div>
+
+  <!-- FORM SCREEN (add/edit) -->
+  <div id="screen-form" class="screen hidden">
+    <header class="form-header">
+      <button id="btn-back" class="btn-icon">←</button>
+      <span id="form-title">Nova credencial</span>
+    </header>
+
+    <form id="credential-form">
+      <input type="hidden" id="cred-id" />
+      <label>Título *</label>
+      <input type="text" id="cred-title" placeholder="ex: Gmail" required />
+      <label>URL</label>
+      <input type="url" id="cred-url" placeholder="https://..." />
+      <label>Usuário *</label>
+      <input type="text" id="cred-username" placeholder="email ou usuário" required />
+      <label>Senha *</label>
+      <div class="password-field">
+        <input type="password" id="cred-password" placeholder="senha" required />
+        <button type="button" id="btn-toggle-password" class="btn-icon" title="Mostrar/ocultar">👁</button>
+        <button type="button" id="btn-generate-password" class="btn-icon" title="Gerar senha">⚙</button>
+      </div>
+
+      <!-- Painel do gerador de senhas -->
+      <div id="generator-panel" class="generator-panel hidden">
+        <div class="generator-row">
+          <span class="gen-label">Comprimento: <strong id="gen-length-value">16</strong></span>
+          <input type="range" id="gen-length" min="8" max="64" value="16" />
+        </div>
+        <div class="generator-options">
+          <label><input type="checkbox" id="gen-upper" checked /> Maiúsculas</label>
+          <label><input type="checkbox" id="gen-numbers" checked /> Números</label>
+          <label><input type="checkbox" id="gen-symbols" checked /> Símbolos</label>
+        </div>
+        <div class="generator-preview">
+          <span id="gen-preview"></span>
+          <button type="button" id="btn-regen" class="btn-icon" title="Gerar novamente">↻</button>
+        </div>
+        <button type="button" id="btn-use-generated" class="btn-primary btn-sm">Usar esta senha</button>
+      </div>
+
+      <label>Notas</label>
+      <textarea id="cred-notes" placeholder="Observações opcionais" rows="3"></textarea>
+      <div class="form-actions">
+        <button type="submit" id="btn-save" class="btn-primary">Salvar</button>
+        <button type="button" id="btn-delete" class="btn-danger hidden">Excluir</button>
+      </div>
+      <p id="form-error" class="error-msg hidden"></p>
+    </form>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
